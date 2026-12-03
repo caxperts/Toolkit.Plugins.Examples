@@ -19,6 +19,12 @@ export interface PluginUser {
 export interface PluginAuth {
   isAuthenticated: boolean
   user: PluginUser | null
+  /**
+   * Whether the user holds at least one of `rights` of the host's permission matrix — a host right
+   * (`'Tickets.ReadTicket'`) or one this plugin declares in plugin.json (`'acme.inspections.ReadReports'`).
+   * Only for showing and hiding: the plugin's API must check the same right (`[RequireRight]`).
+   */
+  can(...rights: string[]): boolean
 }
 
 export interface PluginTheme {
@@ -85,7 +91,7 @@ export interface PluginApi {
    * `EventSource`, an `<a href>` download, a direct `fetch`, a DevExtreme `CustomStore.loadUrl` or
    * `FileUploader.uploadUrl`. Identical to {@link path} in a single-tenant deployment, which is why
    * getting it wrong is invisible until someone runs several instances on one domain
-   * (REQUIRED_DOCS/MULTI_TENANCY_NET.md). Throws when {@link id} is `null`.
+   * (https://help.caxperts.com/Toolkit%20App%20for%20UDiTH/Toolkit%20Deployment%20Guide#multi-tenancy-on-the-net-stack). Throws when {@link id} is `null`.
    */
   url(...segments: (string | number)[]): string
   /**

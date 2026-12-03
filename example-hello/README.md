@@ -1,6 +1,7 @@
 # Hello World — example Toolkit plugin
 
-The reference plugin — **full-stack**, and the only example. Copy this folder to start a new one.
+The reference plugin — **full-stack**. Copy this folder to start a new one. For a plugin with its own
+rights and roles, see [`../example-permissions/`](../example-permissions/).
 
 Both halves live here and one `plugin.json` describes them: the frontend in `src/`, the backend in
 `server/`, and the DBA script in `migrations/`. The folder is deliberately self-contained, so it can

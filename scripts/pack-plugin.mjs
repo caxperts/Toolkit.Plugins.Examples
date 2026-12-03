@@ -43,6 +43,7 @@ import { deflateRawSync, inflateRawSync } from 'node:zlib'
 import {
   ICON_NAMES,
   ID_PATTERN,
+  PERMISSION_KEY_PATTERN,
   RESERVED_IDS,
   SCHEMA_PATTERN,
   SUPPORTED_API_VERSION,
@@ -253,7 +254,39 @@ function validateManifest(manifest, pluginDir) {
       warn(`frontend.menu icon "${item.icon}" is not a host icon name; the generic icon will render`)
   }
 
+  validateRightsAndRoles(manifest)
+
   return { hasBackend, hasFrontend, pluginDir }
+}
+
+/**
+ * The plugin's own rights and roles of the permission matrix — the same rules as the host's
+ * PluginManifestReader.ValidateRightsAndRoles. A role may only grant a right this manifest declares:
+ * that is what keeps a plugin role from granting a host right such as "Tickets.WriteTicket".
+ */
+function validateRightsAndRoles(manifest) {
+  const declared = new Set()
+  for (const right of manifest.rights ?? []) {
+    if (typeof right.key !== 'string' || !PERMISSION_KEY_PATTERN.test(right.key))
+      fail(`plugin.json right key "${right.key}" must match ${PERMISSION_KEY_PATTERN}`)
+    if (!right.name?.trim()) fail(`plugin.json right "${right.key}" has no "name"`)
+    if (declared.has(right.key.toLowerCase())) fail(`plugin.json right "${right.key}" is declared more than once`)
+    declared.add(right.key.toLowerCase())
+  }
+
+  const roles = new Set()
+  for (const role of manifest.roles ?? []) {
+    if (typeof role.key !== 'string' || !PERMISSION_KEY_PATTERN.test(role.key))
+      fail(`plugin.json role key "${role.key}" must match ${PERMISSION_KEY_PATTERN}`)
+    if (!role.name?.trim()) fail(`plugin.json role "${role.key}" has no "name"`)
+    if (roles.has(role.key.toLowerCase())) fail(`plugin.json role "${role.key}" is declared more than once`)
+    roles.add(role.key.toLowerCase())
+    if (!Array.isArray(role.rights) || role.rights.length === 0) fail(`plugin.json role "${role.key}" grants no right`)
+    for (const right of role.rights) {
+      if (typeof right !== 'string' || !declared.has(right.toLowerCase()))
+        fail(`plugin.json role "${role.key}" grants "${right}", which is not a right declared in "rights"`)
+    }
+  }
 }
 
 /**

@@ -6,7 +6,7 @@
  * a `.header` or `.dx-datagrid` rule if this file had one. Write CSS normally; the build scopes it.
  *
  * Colours come from the host's theme variables only, which is what makes this readable in Dark and
- * Vienna with no conditional rules (REQUIRED_DOCS/THEMING.md).
+ * Vienna with no conditional rules (https://help.caxperts.com/Toolkit%20App%20for%20UDiTH/Toolkit%20Plugins, step 7).
  */
 
 .hello-page {

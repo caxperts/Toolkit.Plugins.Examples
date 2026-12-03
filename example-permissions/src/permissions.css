@@ -1,0 +1,59 @@
+/* Scoped to `.tk-plugin-permissions` by the build. Theme variables only — see example-hello/src/hello.css. */
+
+.permissions-page {
+  padding: 24px;
+  color: var(--system-font-color);
+  background: var(--system-background-primary);
+}
+
+.permissions-title {
+  margin: 0 0 12px;
+}
+
+.permissions-line {
+  margin: 4px 0 16px;
+  color: var(--system-color-gray-text-color);
+}
+
+.permissions-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.permissions-button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: var(--generic-corner-radius);
+  background: var(--hover-gradient);
+  color: var(--system-font-color);
+  cursor: pointer;
+}
+
+.permissions-button:hover {
+  background: var(--active-gradient);
+}
+
+.permissions-button:focus-visible {
+  outline: none;
+  background: var(--focus-gradient);
+}
+
+.permissions-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.permissions-input {
+  padding: 6px 10px;
+  border: 1px solid var(--system-color-gray-text-color);
+  border-radius: var(--generic-corner-radius);
+  background: var(--system-background-component);
+  color: var(--system-font-color);
+  min-width: 220px;
+}
+
+.permissions-input:focus-visible {
+  outline: none;
+  border-color: var(--system-color-highlight-color);
+}

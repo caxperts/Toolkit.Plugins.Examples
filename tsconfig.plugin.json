@@ -64,7 +64,7 @@
     /*
      * Deliberately NOT set here: noUnusedLocals / noUnusedParameters. They are house style rather
      * than a compatibility contract, and they fire on a half-written page mid-edit. Turn them on in
-     * your own tsconfig.json if you want them — plugin-kit/example-hello does.
+     * your own tsconfig.json if you want them — the plugin-kit/example-* plugins do.
      */
   }
 }

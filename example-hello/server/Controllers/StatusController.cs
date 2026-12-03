@@ -63,7 +63,7 @@ public sealed class StatusController : ControllerBase
     /// <c>api.url</c>, not <c>api.path</c>: <c>EventSource</c> takes a raw browser URL, so it needs
     /// the deployment's path prefix that the host's HTTP client would otherwise add. The two are
     /// identical unless the deployment serves several instances under subpaths — see
-    /// REQUIRED_DOCS/PLUGINS.md, "Path-based multi-tenancy".
+    /// https://help.caxperts.com/Toolkit%20App%20for%20UDiTH/Toolkit%20Deployment%20Guide#multi-tenancy-path-based-multi-tenancy.
     /// </para>
     /// </summary>
     /// <remarks>

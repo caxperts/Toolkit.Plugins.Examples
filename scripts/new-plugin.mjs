@@ -257,7 +257,7 @@ export default definePlugin({
  * wrapper and namespaces @keyframes, so nothing here can leak into the host.
  *
  * Not one literal colour: every value is a host theme variable, which is what makes this readable in both
- * the Dark and Vienna themes with no conditional rules. See REQUIRED_DOCS/THEMING.md.
+ * the Dark and Vienna themes with no conditional rules. See https://help.caxperts.com/Toolkit%20App%20for%20UDiTH/Toolkit%20Plugins, step 7.
  */
 .plugin-page {
   color: var(--system-font-color);
@@ -476,7 +476,7 @@ function backendFiles({ id, cls, assembly, schema }) {
   -->
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
@@ -533,7 +533,7 @@ function backendFiles({ id, cls, assembly, schema }) {
   <!--
     No Microsoft.EntityFrameworkCore.Design and no IDesignTimeDbContextFactory: \`dotnet ef\` cannot work
     against a plugin library, and the migration below is hand-written, which is all Migrate() needs. See
-    ${cls}DbContext.cs and REQUIRED_DOCS/PLUGINS.md.
+    ${cls}DbContext.cs and https://help.caxperts.com/Toolkit%20App%20for%20UDiTH/Toolkit%20Plugins.
   -->
 
 </Project>

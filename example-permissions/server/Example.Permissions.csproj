@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Backend half of the permissions example plugin. Same project shape as
+    ../../example-hello/server/Example.Hello.csproj — read that file for why each reference is set
+    up as it is, and for the one PackageReference a partner uses instead of the three
+    ProjectReferences below. The build settings live in ../Directory.Build.props.
+
+    ASSEMBLY NAME: deliberately NOT Toolkit.* (see Example.Hello.csproj).
+  -->
+
+  <PropertyGroup>
+    <AssemblyName>Example.Permissions</AssemblyName>
+    <RootNamespace>Example.Permissions</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\backend\src\Toolkit.Plugins.Abstractions\Toolkit.Plugins.Abstractions.csproj">
+      <!-- IToolkitPlugin, RequireRight (namespace Toolkit.Plugins.Abstractions) -->
+      <Private>false</Private>
+      <ExcludeAssets>runtime;native</ExcludeAssets>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\backend\src\Toolkit.Domain\Toolkit.Domain.csproj">
+      <!-- ICurrentUser, IPermissionService (namespace Toolkit.Domain.Interfaces) -->
+      <Private>false</Private>
+      <ExcludeAssets>runtime;native</ExcludeAssets>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\backend\src\Toolkit.Data\Toolkit.Data.csproj">
+      <!-- Not used by this plugin's code; referenced so the set matches the partner package, which
+           carries all three assemblies. -->
+      <Private>false</Private>
+      <ExcludeAssets>runtime;native</ExcludeAssets>
+    </ProjectReference>
+  </ItemGroup>
+
+</Project>

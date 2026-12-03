@@ -13,11 +13,11 @@ Released versions are on [npmjs.com](https://www.npmjs.com/package/@caxperts/too
 versioned like the host release they belong to, so install the version of the host you build against:
 
 ```bash
-npm i -D @caxperts/toolkit-plugin-sdk@2026.4.7
+npm i -D @caxperts/toolkit-plugin-sdk@2027.1.0
 ```
 
 If you were given a tarball from a build instead (an unreleased version is only ever a pipeline
-artifact), install that: `npm i -D ./caxperts-toolkit-plugin-sdk-2026.4.7.tgz`.
+artifact), install that: `npm i -D ./caxperts-toolkit-plugin-sdk-2027.1.0.tgz`.
 
 ### 2. Scaffold the plugin
 
@@ -56,7 +56,9 @@ scope, and the translation keys.
 Write React in `src/<Name>Page.tsx` using the host-provided hooks — `useAuth`, `useTheme`, `useT`,
 `useDictionary`, `usePluginApi`, plus `http`, `toast`, `Icon` and `ErrorBoundary`. Call your own API
 through `usePluginApi()` (`api.http.get('status')` → `/api/plugins/<id>/status`) rather than writing the
-prefix by hand.
+prefix by hand. `useAuth().can('<id>.<Right>')` tells whether the user holds a right of the
+host's permission matrix (your own, declared in `plugin.json` `rights`); a `menu` entry's `right` hides it
+from users without it.
 
 ### 7. Style with theme variables
 
@@ -119,6 +121,7 @@ These are not optional and the build/loader rejects violations, so they are wort
 - Full contract, security/stability model, database and packaging rules:
   [github.com/caxperts/Toolkit.Plugins.Examples](https://github.com/caxperts/Toolkit.Plugins.Examples).
 - Worked full-stack example and living style guide: [`example-hello/`](https://github.com/caxperts/Toolkit.Plugins.Examples/tree/main/example-hello).
+- The plugin's own rights and roles, one right per endpoint: [`example-permissions/`](https://github.com/caxperts/Toolkit.Plugins.Examples/tree/main/example-permissions).
 - `http` only accepts same-origin `/api/…` paths — a guard rail against leaking the bearer token, **not**
   a security boundary (plugin code runs in the host origin and can call `fetch` directly).
 

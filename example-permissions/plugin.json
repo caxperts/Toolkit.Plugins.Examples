@@ -1,0 +1,60 @@
+{
+  "id": "permissions",
+  "name": "Permissions Example",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "publisher": "CAXperts GmbH",
+  "entryAssembly": "backend/Example.Permissions.dll",
+  "frontend": {
+    "entry": "frontend/index.js",
+    "css": [
+      "frontend/style.css"
+    ],
+    "menu": [
+      {
+        "path": "",
+        "label": "permissions.Permissions Example",
+        "icon": "lock",
+        "section": "nav",
+        "order": 51,
+        "right": "permissions.ReadData"
+      }
+    ]
+  },
+  "translations": {
+    "en-US": {
+      "permissions.Permissions Example": "Permissions Example",
+      "permissions.Read data": "Read data",
+      "permissions.Write data": "Write data",
+      "permissions.Viewer": "Viewer",
+      "permissions.Editor": "Editor",
+      "permissions.Message": "Message",
+      "permissions.Save": "Save",
+      "permissions.Saved": "Saved",
+      "permissions.Could not load the data": "Could not load the data",
+      "permissions.Could not save": "Could not save",
+      "permissions.You may read but not write": "You may read but not write"
+    },
+    "de-DE": {
+      "permissions.Permissions Example": "Berechtigungsbeispiel",
+      "permissions.Read data": "Daten lesen",
+      "permissions.Write data": "Daten schreiben",
+      "permissions.Viewer": "Betrachter",
+      "permissions.Editor": "Bearbeiter",
+      "permissions.Message": "Nachricht",
+      "permissions.Save": "Speichern",
+      "permissions.Saved": "Gespeichert",
+      "permissions.Could not load the data": "Daten konnten nicht geladen werden",
+      "permissions.Could not save": "Speichern fehlgeschlagen",
+      "permissions.You may read but not write": "Sie dürfen lesen, aber nicht schreiben"
+    }
+  },
+  "rights": [
+    { "key": "ReadData", "name": "permissions.Read data" },
+    { "key": "WriteData", "name": "permissions.Write data" }
+  ],
+  "roles": [
+    { "key": "Viewer", "name": "permissions.Viewer", "rights": ["ReadData"] },
+    { "key": "Editor", "name": "permissions.Editor", "rights": ["ReadData", "WriteData"] }
+  ]
+}

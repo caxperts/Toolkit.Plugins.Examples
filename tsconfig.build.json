@@ -9,7 +9,7 @@
    * '@caxperts/toolkit-plugin-sdk/vite', which Vite loads through Node's own ESM resolver — so the entrypoint has
    * to be real JavaScript. Shipping .js + .d.ts is the fix for the whole class of problem.
    *
-   * In-repo this never bit, because plugin-kit/example-hello resolves the SDK through a `file:` symlink and
+   * In-repo this never bit, because the plugin-kit/example-* plugins resolve the SDK through a `file:` symlink and
    * Node realpaths that back OUT of node_modules; a packed .tgz copies the files in for real, which is
    * the only path that ever hit it.
    *

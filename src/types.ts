@@ -49,6 +49,12 @@ export interface PluginMenuItem {
   section?: 'nav' | 'admin'
   /** Lower sorts first within its section. Ties fall back to label order. */
   order?: number
+  /**
+   * A right of the permission matrix the user must hold to see this entry, e.g.
+   * `'acme.inspections.ReadReports'`. Unset: everyone who sees the plugin sees it. The plugin's API
+   * still has to check the right itself.
+   */
+  right?: string
 }
 
 export interface PluginRoute {

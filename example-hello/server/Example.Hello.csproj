@@ -30,7 +30,7 @@
     <!--
       A PARTNER replaces all three ProjectReferences with ONE PackageReference, restored from nuget.org:
 
-        <PackageReference Include="CAXperts.Toolkit.Plugins.Abstractions" Version="2026.4.7" ExcludeAssets="runtime;native" />
+        <PackageReference Include="CAXperts.Toolkit.Plugins.Abstractions" Version="2027.1.0" ExcludeAssets="runtime;native" />
 
       That package carries all three assemblies below (see its csproj), so there is nothing else to
       reference and no versions to keep in step. Its version is the host release it was published
@@ -86,7 +86,7 @@
     Migrations are hand-written instead (see HelloDbContext.cs), which is all Migrate() needs — a model
     snapshot is required by `migrations add`, not by applying. migrations/001_plg_hello.sql is generated
     from those migrations in-process by PluginMigrationScriptTests, which needs neither the tool nor a
-    database. See REQUIRED_DOCS/PLUGINS.md.
+    database. See https://help.caxperts.com/Toolkit%20App%20for%20UDiTH/Toolkit%20Plugins.
   -->
 
 </Project>

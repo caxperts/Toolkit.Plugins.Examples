@@ -54,7 +54,7 @@ export const SUPPORTED_API_VERSION = 1
  * `npm version <release>` runs sync-version.mjs, which rewrites this line (and every doc that quotes
  * the version) to the version being published, so the tarball and the GitHub mirror carry it.
  */
-export const SDK_PACKAGE_VERSION = '2026.4.7'
+export const SDK_PACKAGE_VERSION = '2027.1.0'
 
 /**
  * Mirrors the PluginIconName union in plugin-kit/src/types.ts and the ICONS map in
@@ -85,3 +85,10 @@ export const ICON_NAMES = new Set([
   'timer',
   'warning',
 ])
+
+/**
+ * Mirrors PluginManifestReader.PermissionKeyPattern: the key of a right or role in plugin.json
+ * (REQUIRED_DOCS/PERMISSIONS.md → Plugins). At most 35 characters, so `{id}:{role}` fits the host's
+ * mapping column for the longest id.
+ */
+export const PERMISSION_KEY_PATTERN = /^[A-Za-z][A-Za-z0-9]{0,34}$/
